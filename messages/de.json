@@ -1,0 +1,13 @@
+{
+  "Metadata": {
+    "title": "Whiteboard",
+    "description": "Ein Online-Whiteboard für den Mathematikunterricht."
+  },
+  "Home": {
+    "title": "Whiteboard",
+    "tagline": "Mathematik anschaulich unterrichten. Überall."
+  },
+  "LocaleSwitcher": {
+    "label": "Sprache"
+  }
+}

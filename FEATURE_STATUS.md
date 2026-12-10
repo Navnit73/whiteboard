@@ -10,7 +10,7 @@ Legend:
 - ⛔ **Blocked**: say what it is waiting on
 - ⏸️ **Deferred**: out of current scope, to be added later
 
-_Last updated: 2026-12-10 (Phase 0: docs only, no application code yet)_
+_Last updated: 2026-12-10 (Phase 0: app scaffolded, i18n working, CI written)_
 
 **Current scope:** the app only, in English, French, German and Chinese, with DeepSeek for AI. Payments and the marketing site and SEO are deferred (listed at the bottom).
 
@@ -18,23 +18,23 @@ _Last updated: 2026-12-10 (Phase 0: docs only, no application code yet)_
 | Feature | Status | Notes |
 |---|---|---|
 | Project docs and trackers | ✅ | |
-| Next.js app scaffold | ⬜ | |
-| Design system and themes | ⬜ | |
-| Lint, typecheck and test tooling | ⬜ | |
-| CI | ⬜ | |
+| Next.js app scaffold | ✅ | Next 16.5.1, React 19.3.1, Cache Components |
+| Design system and themes | 🟡 | Colour tokens and system dark mode done. shadcn components and a manual toggle come in Phase 1 |
+| Lint, typecheck and test tooling | ✅ | `lint`, `typecheck`, `test`, `test:e2e` all pass locally |
+| CI | 🟡 | `.github/workflows/ci.yml` written; first GitHub run not yet checked |
 
 ## Internationalisation
 | Feature | Status | Notes |
 |---|---|---|
-| i18n framework (next-intl) and locale detection | ⬜ | |
-| Language switcher and saved user preference | ⬜ | |
-| English (`en`), the source language | ⬜ | |
-| French (`fr`) | ⬜ | Needs human translation review |
-| German (`de`) | ⬜ | Needs human translation review |
-| Chinese, Simplified (`zh`) | ⬜ | Needs human translation review, CJK font |
+| i18n framework (next-intl) and locale detection | ✅ | Cookie, then Accept-Language, then `en`. E2E tested |
+| Language switcher and saved user preference | 🟡 | Switcher and cookie work (E2E). Saving the choice to the user profile comes in Phase 1 |
+| English (`en`), the source language | ✅ | Covers the current screens only |
+| French (`fr`) | 🟡 | Draft translations; need human review |
+| German (`de`) | 🟡 | Draft translations; need human review |
+| Chinese, Simplified (`zh`) | 🟡 | Draft translations; need human review. Noto Sans SC fallback loaded |
 | Translated emails and templates | ⬜ | |
 | Locale-aware number and date formatting | ⬜ | |
-| Missing-key CI check | ⬜ | |
+| Missing-key CI check | ✅ | `tests/unit/messages.test.ts` |
 
 ## Authentication & users
 | Feature | Status | Notes |

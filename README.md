@@ -3,7 +3,7 @@
 > An online teaching whiteboard and interactive mathematics platform for teachers, tutors and students.
 > Draw, write equations, build geometry and graphs, and teach live with real-time collaboration.
 
-**Status:** 🚧 Pre-alpha. Planning is done and no application code exists yet. See [FEATURE_STATUS.md](FEATURE_STATUS.md) for the real state of each feature and [docs/PHASES.md](docs/PHASES.md) for the roadmap.
+**Status:** 🚧 Pre-alpha. Phase 0 (foundation and i18n) is built; the editor and the rest are not built yet. See [FEATURE_STATUS.md](FEATURE_STATUS.md) for the real state of each feature and [docs/PHASES.md](docs/PHASES.md) for the roadmap.
 
 `Whiteboard` is a working name. The final product name is still to be chosen.
 
@@ -49,11 +49,9 @@ Versions and licences are checked before each dependency is added. See [CLAUDE.m
 
 ## Getting started
 
-> The app has not been scaffolded yet, so these steps will be checked once Phase 0 lands.
-
 ### Prerequisites
 
-- Node.js 20.9 or newer (developed on Node 24)
+- Node.js 24 (24.15 or newer recommended, needed later for component tests)
 - npm 10 or newer
 - MongoDB 7 or newer (local, Docker, or Atlas)
 - Optional for full functionality: Cloudflare R2 bucket, Resend, Google OAuth, DeepSeek API key
@@ -64,22 +62,26 @@ Versions and licences are checked before each dependency is added. See [CLAUDE.m
 git clone https://github.com/Navnit73/whiteboard.git
 cd whiteboard
 npm install
-cp .env.example .env.local      # then fill in values
-npm run dev                     # Next.js app on http://localhost:3000
-npm run collab                  # Hocuspocus server on ws://localhost:1234
+npx playwright install chromium # once, for e2e tests
+npm run dev                     # http://localhost:3000
 ```
 
-### Scripts (planned)
+### Scripts
 
 | Command | Purpose |
 |---|---|
 | `npm run dev` | Start the Next.js dev server |
-| `npm run collab` | Start the collaboration WebSocket server |
 | `npm run build` | Production build |
 | `npm run lint` | ESLint |
-| `npm run typecheck` | `tsc --noEmit` |
+| `npm run typecheck` | Generate route types, then `tsc --noEmit` |
 | `npm test` | Unit and integration tests (Vitest) |
-| `npm run test:e2e` | End-to-end tests (Playwright) |
+| `npm run test:e2e` | End-to-end tests (Playwright, runs against a production build) |
+
+No environment variables are needed yet. `.env.example` arrives with Phase 1 (MongoDB and auth).
+
+### Languages
+
+The UI text lives in `messages/{en,fr,de,zh}.json`. Add each new key to all four files: `npm test` fails if any file is missing one. The language comes from the `NEXT_LOCALE` cookie set by the switcher, then the browser language, then English. URLs have no locale prefix.
 
 ## Project documentation
 

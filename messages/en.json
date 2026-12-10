@@ -1,0 +1,13 @@
+{
+  "Metadata": {
+    "title": "Whiteboard",
+    "description": "An online whiteboard for teaching mathematics."
+  },
+  "Home": {
+    "title": "Whiteboard",
+    "tagline": "Teach mathematics visually. Anywhere."
+  },
+  "LocaleSwitcher": {
+    "label": "Language"
+  }
+}

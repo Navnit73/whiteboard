@@ -25,18 +25,23 @@ Legend: ⬜ not started · 🔄 in progress · ✅ done · ⛔ blocked · ⏸️
 ## Phase 0 — Foundation
 - [x] Project docs (README, CLAUDE.md, trackers, spec)
 - [x] Git repository and GitHub remote
-- [ ] Scaffold Next.js 16, React 19 and strict TypeScript
-- [ ] Tailwind v4, shadcn/ui, design tokens, light and dark themes
-- [ ] ESLint and Prettier
-- [ ] Vitest, Testing Library and Playwright set up with one passing test each
-- [ ] i18n set up with next-intl (to be verified): locales `en` (default), `fr`, `de`, `zh` (Simplified Chinese), message files, language switcher, and a CJK font fallback
-- [ ] A test that fails when any locale is missing a key that exists in `en`
-- [ ] `.env.example` and env validation with Zod
-- [ ] Structured logger and rate-limit utility
-- [ ] GitHub Actions CI running lint, typecheck, test and e2e
-- [ ] Licence check for the core dependencies (table in CLAUDE.md)
+- [x] Scaffold Next.js 16.5, React 19.3 and strict TypeScript (Cache Components on)
+- [x] Tailwind v4 design tokens (shadcn naming), light and dark themes via `prefers-color-scheme`
+- [x] ESLint (Next config). Prettier skipped: not needed yet
+- [x] Vitest and Playwright, each with passing tests
+- [x] i18n with next-intl 4.17: `en`, `fr`, `de`, `zh`, root layout in `app/[locale]`, locale read through `next/root-params`, `localePrefix: "never"`, language switcher, Noto Sans SC fallback
+- [x] Missing-key test (U-15), confirmed to fail when a key is removed
+- [ ] GitHub Actions CI: workflow written; the first run on GitHub still needs checking
+- [x] Licence check for installed packages (all MIT or Apache-2.0)
+
+Moved to the phase where they are first used, to avoid unused code and packages:
+- shadcn/ui init, Testing Library and jsdom: Phase 1, with the first form component
+- `.env.example`, Zod env validation, logger, rate limit: Phase 1, with the first env var and route
+- Manual theme toggle: Phase 1 settings page
 
 ## Phase 1 — Data, auth & RBAC
+- [ ] shadcn/ui init, Zod, `.env.example` with env validation, structured logger, rate limit
+- [ ] Vitest component setup (needs Node 24.15+ for jsdom 31, or pin an older jsdom)
 - [ ] MongoDB connection and Mongoose models (User, Account, Session, Board, BoardPage, BoardSnapshot, Folder, Classroom, ClassroomMember, Assignment, Submission, FileAsset, AIUsage, ActivityLog) with indexes. Subscription, Payment and Invoice wait for Phase 7
 - [ ] Auth.js with email/password and Google
 - [ ] Email verification and password reset through Resend

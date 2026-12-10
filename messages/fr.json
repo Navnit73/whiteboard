@@ -1,0 +1,13 @@
+{
+  "Metadata": {
+    "title": "Whiteboard",
+    "description": "Un tableau blanc en ligne pour enseigner les mathématiques."
+  },
+  "Home": {
+    "title": "Whiteboard",
+    "tagline": "Enseignez les mathématiques visuellement. Partout."
+  },
+  "LocaleSwitcher": {
+    "label": "Langue"
+  }
+}

@@ -4,14 +4,14 @@ Every planned test suite and its current state. Add rows as tests are written. W
 
 Legend: ⬜ not written · 🔴 written and failing · ✅ passing · ⏭️ deferred (say why)
 
-_Last run: never (no code yet)_
+_Last run: 2026-12-10, locally (Node 24.14.1). Unit: 7/7 passed. E2E: 5/5 passed against a production build._
 
 ## Summary
 | Type | Suites planned | Passing |
 |---|---|---|
-| Unit | 16 | 0 |
+| Unit | 16 | 1 |
 | Integration | 11 | 0 |
-| E2E | 11 | 0 |
+| E2E | 11 | 1 |
 
 Payment tests (old U-13, I-10, I-11) are deferred with Phase 7 and listed at the bottom.
 
@@ -31,7 +31,7 @@ Payment tests (old U-13, I-10, I-11) are deferred with Phase 7 and listed at the
 | U-11 | `editor/widgets` | fraction comparison, long division steps, place value, percentage | ⬜ |
 | U-12 | `server/auth/rbac` | permission matrix for admin, teacher, student, owner, shared | ⬜ |
 | U-14 | `lib/rate-limit` | window, limit, reset | ⬜ |
-| U-15 | `i18n/messages` | every key in `en` exists in `fr`, `de`, `zh`; no extra keys; ICU placeholders match | ⬜ |
+| U-15 | `tests/unit/messages.test.ts` | every key in `en` exists in `fr`, `de`, `zh`; no extra keys; no empty messages; ICU placeholders match | ✅ |
 | U-16 | `server/ai` | DeepSeek provider builds the request (system prompt names the user's language), parses the response, handles errors and timeouts, mathjs check flags wrong numeric answers, quota enforced | ⬜ |
 
 ## Integration
@@ -62,7 +62,7 @@ Payment tests (old U-13, I-10, I-11) are deferred with Phase 7 and listed at the
 | E-08 | Export PDF, PNG and SVG | ⬜ |
 | E-09 | Admin route blocked for non-admin | ⬜ |
 | E-10 | Mobile/tablet viewport: draw without page scroll | ⬜ |
-| E-11 | Switch language to fr, de and zh: UI text changes, the choice persists after reload, no untranslated keys show | ⬜ |
+| E-11 | `tests/e2e/i18n.spec.ts`: defaults to en, follows browser language, switching to fr, de or zh translates the UI and persists after reload, no URL prefix | ✅ |
 
 ## Manual / external verification
 | Check | Requires | Status |

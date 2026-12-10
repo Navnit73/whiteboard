@@ -1,0 +1,13 @@
+{
+  "Metadata": {
+    "title": "Whiteboard",
+    "description": "用于数学教学的在线白板。"
+  },
+  "Home": {
+    "title": "Whiteboard",
+    "tagline": "直观地教授数学。随时随地。"
+  },
+  "LocaleSwitcher": {
+    "label": "语言"
+  }
+}
