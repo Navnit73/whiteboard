@@ -3,11 +3,134 @@
     "title": "Whiteboard",
     "description": "Ein Online-Whiteboard für den Mathematikunterricht."
   },
-  "Home": {
-    "title": "Whiteboard",
-    "tagline": "Mathematik anschaulich unterrichten. Überall."
+  "Common": {
+    "appName": "Whiteboard",
+    "loading": "Wird geladen…",
+    "save": "Speichern",
+    "saving": "Wird gespeichert…",
+    "saved": "Gespeichert"
   },
   "LocaleSwitcher": {
     "label": "Sprache"
+  },
+  "Theme": {
+    "label": "Design",
+    "light": "Hell",
+    "dark": "Dunkel",
+    "system": "System"
+  },
+  "Roles": {
+    "admin": "Administrator",
+    "teacher": "Lehrkraft",
+    "student": "Schüler/in"
+  },
+  "Auth": {
+    "email": "E-Mail",
+    "password": "Passwort",
+    "or": "oder",
+    "google": "Weiter mit Google",
+    "backToLogin": "Zurück zur Anmeldung",
+    "login": {
+      "title": "Anmelden",
+      "subtitle": "Willkommen zurück.",
+      "submit": "Anmelden",
+      "forgot": "Passwort vergessen?",
+      "noAccount": "Noch kein Konto?",
+      "register": "Jetzt erstellen",
+      "verificationSent": "Ihre E-Mail-Adresse ist noch nicht bestätigt. Wir haben Ihnen einen neuen Bestätigungslink gesendet."
+    },
+    "register": {
+      "title": "Konto erstellen",
+      "subtitle": "Kostenlos für Lehrkräfte und Lernende.",
+      "name": "Name",
+      "passwordHint": "Mindestens 8 Zeichen.",
+      "role": "Ich bin",
+      "submit": "Konto erstellen",
+      "haveAccount": "Sie haben bereits ein Konto?",
+      "login": "Anmelden",
+      "checkInboxTitle": "Prüfen Sie Ihr Postfach",
+      "checkInboxBody": "Wir haben einen Bestätigungslink an {email} gesendet. Öffnen Sie ihn, um Ihr Konto zu aktivieren."
+    },
+    "forgot": {
+      "title": "Passwort zurücksetzen",
+      "subtitle": "Geben Sie Ihre E-Mail-Adresse ein, und wir senden Ihnen einen Link zum Zurücksetzen.",
+      "submit": "Link senden",
+      "sent": "Falls ein Konto für {email} existiert, ist ein Link zum Zurücksetzen unterwegs."
+    },
+    "reset": {
+      "title": "Neues Passwort wählen",
+      "password": "Neues Passwort",
+      "submit": "Passwort aktualisieren",
+      "done": "Ihr Passwort wurde aktualisiert. Bitte melden Sie sich erneut an.",
+      "invalid": "Dieser Link ist ungültig oder abgelaufen.",
+      "requestNew": "Neuen Link anfordern"
+    },
+    "verify": {
+      "successTitle": "E-Mail bestätigt",
+      "successBody": "Ihr Konto ist aktiv.",
+      "continue": "Zum Dashboard",
+      "errorTitle": "Bestätigung fehlgeschlagen",
+      "errorBody": "Dieser Bestätigungslink ist ungültig oder abgelaufen. Melden Sie sich an, um einen neuen zu erhalten."
+    }
+  },
+  "AuthErrors": {
+    "INVALID_EMAIL_OR_PASSWORD": "E-Mail oder Passwort ist falsch.",
+    "EMAIL_NOT_VERIFIED": "Bitte bestätigen Sie zuerst Ihre E-Mail-Adresse. Wir haben Ihnen einen neuen Link gesendet.",
+    "USER_ALREADY_EXISTS": "Mit dieser E-Mail-Adresse existiert bereits ein Konto.",
+    "PASSWORD_TOO_SHORT": "Das Passwort muss mindestens 8 Zeichen lang sein.",
+    "PASSWORD_TOO_LONG": "Das Passwort ist zu lang.",
+    "INVALID_PASSWORD": "Falsches Passwort.",
+    "INVALID_TOKEN": "Dieser Link ist ungültig oder abgelaufen.",
+    "TOKEN_EXPIRED": "Dieser Link ist abgelaufen.",
+    "INVALID_EMAIL": "Geben Sie eine gültige E-Mail-Adresse ein.",
+    "TOO_MANY_REQUESTS": "Zu viele Versuche. Bitte warten Sie kurz und versuchen Sie es erneut.",
+    "SESSION_NOT_FRESH": "Bitte melden Sie sich aus Sicherheitsgründen erneut an, bevor Sie dies tun.",
+    "UNKNOWN": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut."
+  },
+  "Nav": {
+    "main": "Hauptmenü",
+    "dashboard": "Dashboard",
+    "settings": "Einstellungen",
+    "signOut": "Abmelden"
+  },
+  "Dashboard": {
+    "welcome": "Willkommen, {name}",
+    "signedInAs": "Angemeldet als {email} · {role}"
+  },
+  "Settings": {
+    "title": "Einstellungen",
+    "profile": "Profil",
+    "name": "Name",
+    "email": "E-Mail",
+    "role": "Rolle",
+    "preferences": "Präferenzen",
+    "preferencesHint": "Ihre Sprache wird auch für E-Mails verwendet.",
+    "password": "Passwort",
+    "currentPassword": "Aktuelles Passwort",
+    "newPassword": "Neues Passwort",
+    "changePassword": "Passwort ändern",
+    "passwordChanged": "Passwort aktualisiert. Ihre anderen Sitzungen wurden abgemeldet.",
+    "noPassword": "Sie melden sich mit Google an, daher gibt es kein Passwort zu ändern.",
+    "deleteTitle": "Konto löschen",
+    "deleteBody": "Dadurch wird Ihr Konto dauerhaft gelöscht und Sie werden abgemeldet. Dies kann nicht rückgängig gemacht werden.",
+    "deleteConfirmPassword": "Geben Sie zur Bestätigung Ihr Passwort ein",
+    "deleteConfirmCheck": "Mir ist bewusst, dass dies nicht rückgängig gemacht werden kann",
+    "deleteButton": "Mein Konto löschen"
+  },
+  "Emails": {
+    "greeting": "Hallo {name},",
+    "ignore": "Falls Sie dies nicht angefordert haben, können Sie diese E-Mail ignorieren.",
+    "verifyEmail": {
+      "subject": "Bestätigen Sie Ihre E-Mail-Adresse",
+      "body": "Bestätigen Sie Ihre E-Mail-Adresse, um Ihr Whiteboard-Konto zu aktivieren.",
+      "expires": "Dieser Link ist 24 Stunden gültig.",
+      "action": "E-Mail bestätigen"
+    },
+    "resetPassword": {
+      "subject": "Passwort zurücksetzen",
+      "body": "Wir haben eine Anfrage zum Zurücksetzen Ihres Whiteboard-Passworts erhalten.",
+      "expires": "Dieser Link ist 1 Stunde gültig.",
+      "action": "Passwort zurücksetzen"
+    }
   }
 }

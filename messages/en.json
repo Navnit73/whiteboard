@@ -3,11 +3,134 @@
     "title": "Whiteboard",
     "description": "An online whiteboard for teaching mathematics."
   },
-  "Home": {
-    "title": "Whiteboard",
-    "tagline": "Teach mathematics visually. Anywhere."
+  "Common": {
+    "appName": "Whiteboard",
+    "loading": "Loading…",
+    "save": "Save",
+    "saving": "Saving…",
+    "saved": "Saved"
   },
   "LocaleSwitcher": {
     "label": "Language"
+  },
+  "Theme": {
+    "label": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "Roles": {
+    "admin": "Admin",
+    "teacher": "Teacher",
+    "student": "Student"
+  },
+  "Auth": {
+    "email": "Email",
+    "password": "Password",
+    "or": "or",
+    "google": "Continue with Google",
+    "backToLogin": "Back to log in",
+    "login": {
+      "title": "Log in",
+      "subtitle": "Welcome back.",
+      "submit": "Log in",
+      "forgot": "Forgot password?",
+      "noAccount": "No account yet?",
+      "register": "Create one",
+      "verificationSent": "Your email is not verified yet. We sent you a new verification link."
+    },
+    "register": {
+      "title": "Create your account",
+      "subtitle": "Free for teachers and students.",
+      "name": "Name",
+      "passwordHint": "At least 8 characters.",
+      "role": "I am a",
+      "submit": "Create account",
+      "haveAccount": "Already have an account?",
+      "login": "Log in",
+      "checkInboxTitle": "Check your inbox",
+      "checkInboxBody": "We sent a verification link to {email}. Open it to activate your account."
+    },
+    "forgot": {
+      "title": "Reset your password",
+      "subtitle": "Enter your email and we will send you a reset link.",
+      "submit": "Send reset link",
+      "sent": "If an account exists for {email}, a reset link is on its way."
+    },
+    "reset": {
+      "title": "Choose a new password",
+      "password": "New password",
+      "submit": "Update password",
+      "done": "Your password has been updated. Please log in again.",
+      "invalid": "This reset link is invalid or has expired.",
+      "requestNew": "Request a new link"
+    },
+    "verify": {
+      "successTitle": "Email verified",
+      "successBody": "Your account is active.",
+      "continue": "Go to dashboard",
+      "errorTitle": "Verification failed",
+      "errorBody": "This verification link is invalid or has expired. Log in to receive a new one."
+    }
+  },
+  "AuthErrors": {
+    "INVALID_EMAIL_OR_PASSWORD": "Incorrect email or password.",
+    "EMAIL_NOT_VERIFIED": "Please verify your email first. We sent you a new link.",
+    "USER_ALREADY_EXISTS": "An account with this email already exists.",
+    "PASSWORD_TOO_SHORT": "Password must be at least 8 characters.",
+    "PASSWORD_TOO_LONG": "Password is too long.",
+    "INVALID_PASSWORD": "Incorrect password.",
+    "INVALID_TOKEN": "This link is invalid or has expired.",
+    "TOKEN_EXPIRED": "This link has expired.",
+    "INVALID_EMAIL": "Enter a valid email address.",
+    "TOO_MANY_REQUESTS": "Too many attempts. Please wait a moment and try again.",
+    "SESSION_NOT_FRESH": "For your security, please log in again before doing this.",
+    "UNKNOWN": "Something went wrong. Please try again."
+  },
+  "Nav": {
+    "main": "Main",
+    "dashboard": "Dashboard",
+    "settings": "Settings",
+    "signOut": "Sign out"
+  },
+  "Dashboard": {
+    "welcome": "Welcome, {name}",
+    "signedInAs": "Signed in as {email} · {role}"
+  },
+  "Settings": {
+    "title": "Settings",
+    "profile": "Profile",
+    "name": "Name",
+    "email": "Email",
+    "role": "Role",
+    "preferences": "Preferences",
+    "preferencesHint": "Your language is also used for emails.",
+    "password": "Password",
+    "currentPassword": "Current password",
+    "newPassword": "New password",
+    "changePassword": "Change password",
+    "passwordChanged": "Password updated. Your other sessions were signed out.",
+    "noPassword": "You sign in with Google, so there is no password to change.",
+    "deleteTitle": "Delete account",
+    "deleteBody": "This permanently deletes your account and signs you out. It cannot be undone.",
+    "deleteConfirmPassword": "Enter your password to confirm",
+    "deleteConfirmCheck": "I understand this cannot be undone",
+    "deleteButton": "Delete my account"
+  },
+  "Emails": {
+    "greeting": "Hi {name},",
+    "ignore": "If you did not request this, you can ignore this email.",
+    "verifyEmail": {
+      "subject": "Verify your email",
+      "body": "Confirm your email address to activate your Whiteboard account.",
+      "expires": "This link expires in 24 hours.",
+      "action": "Verify email"
+    },
+    "resetPassword": {
+      "subject": "Reset your password",
+      "body": "We received a request to reset your Whiteboard password.",
+      "expires": "This link expires in 1 hour.",
+      "action": "Reset password"
+    }
   }
 }

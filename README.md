@@ -3,7 +3,7 @@
 > An online teaching whiteboard and interactive mathematics platform for teachers, tutors and students.
 > Draw, write equations, build geometry and graphs, and teach live with real-time collaboration.
 
-**Status:** 🚧 Pre-alpha. Phase 0 (foundation and i18n) is built; the editor and the rest are not built yet. See [FEATURE_STATUS.md](FEATURE_STATUS.md) for the real state of each feature and [docs/PHASES.md](docs/PHASES.md) for the roadmap.
+**Status:** 🚧 Pre-alpha. Phases 0–1 are built: foundation, four languages, and accounts (sign-up, email verification, login, password reset, roles, settings). The whiteboard editor is next. See [FEATURE_STATUS.md](FEATURE_STATUS.md) for the real state of each feature and [docs/PHASES.md](docs/PHASES.md) for the roadmap.
 
 `Whiteboard` is a working name. The final product name is still to be chosen.
 
@@ -37,7 +37,7 @@
 | Math | MathLive, KaTeX, JSXGraph, mathjs |
 | Realtime | Yjs, Hocuspocus (WebSocket), Awareness protocol |
 | Data | MongoDB, Mongoose |
-| Auth | Auth.js (email/password, Google) |
+| Auth | Better Auth (email/password, Google, roles, rate limiting) |
 | Storage | Cloudflare R2 |
 | i18n | next-intl (en, fr, de, zh) |
 | AI | DeepSeek (behind a provider interface) |
@@ -53,7 +53,7 @@ Versions and licences are checked before each dependency is added. See [CLAUDE.m
 
 - Node.js 24 (24.15 or newer recommended, needed later for component tests)
 - npm 10 or newer
-- MongoDB 7 or newer (local, Docker, or Atlas)
+- MongoDB: nothing to install for local work (`npm run db` starts one). Use Atlas in production
 - Optional for full functionality: Cloudflare R2 bucket, Resend, Google OAuth, DeepSeek API key
 
 ### Local setup
@@ -62,8 +62,11 @@ Versions and licences are checked before each dependency is added. See [CLAUDE.m
 git clone https://github.com/Navnit73/whiteboard.git
 cd whiteboard
 npm install
+cp .env.example .env.local      # then set BETTER_AUTH_SECRET (openssl rand -base64 32)
 npx playwright install chromium # once, for e2e tests
-npm run dev                     # http://localhost:3000
+
+npm run db                      # terminal 1: local MongoDB replica set on :27017
+npm run dev                     # terminal 2: http://localhost:3000
 ```
 
 ### Scripts
@@ -77,7 +80,11 @@ npm run dev                     # http://localhost:3000
 | `npm test` | Unit and integration tests (Vitest) |
 | `npm run test:e2e` | End-to-end tests (Playwright, runs against a production build) |
 
-No environment variables are needed yet. `.env.example` arrives with Phase 1 (MongoDB and auth).
+| `npm run db` | Local MongoDB (single-node replica set, data in `.data/mongo`) |
+
+**Emails in development:** without `RESEND_API_KEY`, verification and reset emails are saved as JSON files in `.data/outbox/`. Open the newest one and copy the link to verify your account.
+
+**Making yourself admin:** see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md#database).
 
 ### Languages
 
@@ -94,6 +101,7 @@ The UI text lives in `messages/{en,fr,de,zh}.json`. Add each new key to all four
 | [docs/TDD.md](docs/TDD.md) | Test-driven development workflow |
 | [docs/TEST_TRACKER.md](docs/TEST_TRACKER.md) | Test suites and their status |
 | [docs/BUGS.md](docs/BUGS.md) | Bug tracker |
+| [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | Production deployment, env vars and the proxy requirement |
 
 ## Contributing
 

@@ -13,6 +13,8 @@ These override the sections below wherever they conflict.
 | **Payments deferred** | Section 17 and the Subscription, Payment and Invoice models are **deferred**. Until then every user gets every feature, and limits are set with env vars. |
 | **AI provider: DeepSeek** | Section 15 uses DeepSeek behind a provider interface that can be swapped. The API is OpenAI-compatible; verify the current base URL and model names when implementing. |
 | **Multilingual** | The whole UI, emails, templates and AI responses come in **English (default), French, German and Chinese (Simplified)**. See section 28. |
+| **Auth: Better Auth, not Auth.js** (Phase 1) | Auth.js v5 (`next-auth@5`) is still in beta, and v4 predates the App Router. Better Auth 1.7 is stable and MIT-licensed, and has email/password, verification, reset, Google, roles and rate limiting built in. |
+| **Fewer packages** | Only the latest stable packages, added when first used. React Hook Form is skipped: forms are small native forms using the Better Auth client. Emails go to Resend's REST API through `fetch`, with no SDK. |
 
 ## 1. Stack
 - **Frontend:** Next.js 16 App Router, React 19, TypeScript, Tailwind CSS v4, shadcn/ui, Lucide React, React Hook Form, Zod

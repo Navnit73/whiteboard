@@ -10,6 +10,7 @@ A commercial SaaS: an online teaching whiteboard with maths tools and live class
 - **App only.** No marketing pages and no SEO yet; `/` redirects into the app. Payments are deferred, so do not build billing, plans or the Subscription, Payment and Invoice models.
 - **Multilingual from day one:** `en` (default), `fr`, `de`, `zh`. **No hardcoded user-facing strings.** Every string goes through next-intl message files in `messages/{locale}.json`. Add the key to all four files in the same change, even if the translation is only a draft.
 - **AI provider: DeepSeek**, called only from the server behind the `AIProvider` interface in `src/server/ai/`.
+- **Auth: Better Auth** (not Auth.js). Config is in `src/server/auth/auth.ts`; it owns the `user`, `account`, `session`, `verification` and `rateLimit` collections. Use `requireUser()` and `requireRole()` from `src/server/auth/session.ts` in server code, and `authClient` (`src/lib/auth-client.ts`) in client components.
 
 ## Source of truth
 
@@ -103,12 +104,18 @@ npm run dev          # app on :3000
 npm run build
 npm run lint
 npm run typecheck    # next typegen && tsc --noEmit
-npm test             # vitest (unit)
-npm run test:e2e     # playwright: builds, then serves on :3100
+npm run db           # local MongoDB replica set on :27017 (data kept in .data/mongo)
+npm test             # vitest: unit, plus integration against an in-memory replica set
+npm run test:e2e     # playwright: in-memory DB, production build, served on :3100
 # npm run collab     # Hocuspocus server (Phase 5)
 ```
 
-Run one test: `npx vitest run tests/unit/messages.test.ts` or `npx playwright test -g "switching to fr"`.
+Run one test: `npx vitest run tests/unit/messages.test.ts`, `npx vitest run --project integration`, or `npx playwright test -g "switching to fr"`.
+
+Testing notes:
+- Emails go to `.data/*outbox/` as JSON when `RESEND_API_KEY` is unset; tests read links from there.
+- E2E runs the real (production) rate limiter. Each test gets its own IP via `x-forwarded-for` (fixture in `tests/e2e/helpers.ts`), so import `test` and `expect` from `./helpers`, not from `@playwright/test`.
+- In E2E, scope `getByRole("alert")` to `getByRole("main")`: Next.js adds its own route-announcer alert.
 
 ## Dependencies & licensing
 
@@ -124,9 +131,12 @@ Run one test: `npx vitest run tests/unit/messages.test.ts` or `npx playwright te
 | mathjs | Apache-2.0 | ⬜ |
 | yjs / @hocuspocus/* | MIT | ⬜ |
 | pdfjs-dist | Apache-2.0 | ⬜ |
-| next-auth (Auth.js) | ISC | ⬜ |
-| mongoose | MIT | ⬜ |
 | next-intl / use-intl | MIT | ✅ 4.17.1 |
+| better-auth | MIT | ✅ 1.7.30 (telemetry off by default) |
+| mongodb | Apache-2.0 | ✅ 7.10.0 |
+| zod | MIT | ✅ 4.6.7 |
+| @base-ui/react, class-variance-authority, cn, lucide-react, tw-animate-css (via shadcn) | MIT / Apache-2.0 / ISC | ✅ |
+| mongodb-memory-server (dev only) | MIT | ✅ 12.0.0 |
 | next, react, react-dom | MIT | ✅ 16.5.1 / 19.3.1 |
 | tailwindcss, @tailwindcss/turbopack | MIT | ✅ 4.3.3 |
 | vitest | MIT | ✅ 5.1.2 |

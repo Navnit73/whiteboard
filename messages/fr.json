@@ -3,11 +3,134 @@
     "title": "Whiteboard",
     "description": "Un tableau blanc en ligne pour enseigner les mathématiques."
   },
-  "Home": {
-    "title": "Whiteboard",
-    "tagline": "Enseignez les mathématiques visuellement. Partout."
+  "Common": {
+    "appName": "Whiteboard",
+    "loading": "Chargement…",
+    "save": "Enregistrer",
+    "saving": "Enregistrement…",
+    "saved": "Enregistré"
   },
   "LocaleSwitcher": {
     "label": "Langue"
+  },
+  "Theme": {
+    "label": "Thème",
+    "light": "Clair",
+    "dark": "Sombre",
+    "system": "Système"
+  },
+  "Roles": {
+    "admin": "Administrateur",
+    "teacher": "Enseignant",
+    "student": "Élève"
+  },
+  "Auth": {
+    "email": "E-mail",
+    "password": "Mot de passe",
+    "or": "ou",
+    "google": "Continuer avec Google",
+    "backToLogin": "Retour à la connexion",
+    "login": {
+      "title": "Connexion",
+      "subtitle": "Bon retour parmi nous.",
+      "submit": "Se connecter",
+      "forgot": "Mot de passe oublié ?",
+      "noAccount": "Pas encore de compte ?",
+      "register": "Créer un compte",
+      "verificationSent": "Votre e-mail n’est pas encore vérifié. Nous vous avons envoyé un nouveau lien de vérification."
+    },
+    "register": {
+      "title": "Créez votre compte",
+      "subtitle": "Gratuit pour les enseignants et les élèves.",
+      "name": "Nom",
+      "passwordHint": "Au moins 8 caractères.",
+      "role": "Je suis",
+      "submit": "Créer le compte",
+      "haveAccount": "Vous avez déjà un compte ?",
+      "login": "Se connecter",
+      "checkInboxTitle": "Consultez votre boîte de réception",
+      "checkInboxBody": "Nous avons envoyé un lien de vérification à {email}. Ouvrez-le pour activer votre compte."
+    },
+    "forgot": {
+      "title": "Réinitialiser le mot de passe",
+      "subtitle": "Saisissez votre e-mail et nous vous enverrons un lien de réinitialisation.",
+      "submit": "Envoyer le lien",
+      "sent": "Si un compte existe pour {email}, un lien de réinitialisation est en route."
+    },
+    "reset": {
+      "title": "Choisissez un nouveau mot de passe",
+      "password": "Nouveau mot de passe",
+      "submit": "Mettre à jour le mot de passe",
+      "done": "Votre mot de passe a été mis à jour. Veuillez vous reconnecter.",
+      "invalid": "Ce lien de réinitialisation est invalide ou a expiré.",
+      "requestNew": "Demander un nouveau lien"
+    },
+    "verify": {
+      "successTitle": "E-mail vérifié",
+      "successBody": "Votre compte est actif.",
+      "continue": "Aller au tableau de bord",
+      "errorTitle": "Échec de la vérification",
+      "errorBody": "Ce lien de vérification est invalide ou a expiré. Connectez-vous pour en recevoir un nouveau."
+    }
+  },
+  "AuthErrors": {
+    "INVALID_EMAIL_OR_PASSWORD": "E-mail ou mot de passe incorrect.",
+    "EMAIL_NOT_VERIFIED": "Veuillez d’abord vérifier votre e-mail. Nous vous avons envoyé un nouveau lien.",
+    "USER_ALREADY_EXISTS": "Un compte existe déjà avec cet e-mail.",
+    "PASSWORD_TOO_SHORT": "Le mot de passe doit contenir au moins 8 caractères.",
+    "PASSWORD_TOO_LONG": "Le mot de passe est trop long.",
+    "INVALID_PASSWORD": "Mot de passe incorrect.",
+    "INVALID_TOKEN": "Ce lien est invalide ou a expiré.",
+    "TOKEN_EXPIRED": "Ce lien a expiré.",
+    "INVALID_EMAIL": "Saisissez une adresse e-mail valide.",
+    "TOO_MANY_REQUESTS": "Trop de tentatives. Patientez un instant puis réessayez.",
+    "SESSION_NOT_FRESH": "Par sécurité, reconnectez-vous avant d’effectuer cette action.",
+    "UNKNOWN": "Une erreur s’est produite. Veuillez réessayer."
+  },
+  "Nav": {
+    "main": "Principal",
+    "dashboard": "Tableau de bord",
+    "settings": "Paramètres",
+    "signOut": "Se déconnecter"
+  },
+  "Dashboard": {
+    "welcome": "Bienvenue, {name}",
+    "signedInAs": "Connecté en tant que {email} · {role}"
+  },
+  "Settings": {
+    "title": "Paramètres",
+    "profile": "Profil",
+    "name": "Nom",
+    "email": "E-mail",
+    "role": "Rôle",
+    "preferences": "Préférences",
+    "preferencesHint": "Votre langue est aussi utilisée pour les e-mails.",
+    "password": "Mot de passe",
+    "currentPassword": "Mot de passe actuel",
+    "newPassword": "Nouveau mot de passe",
+    "changePassword": "Changer le mot de passe",
+    "passwordChanged": "Mot de passe mis à jour. Vos autres sessions ont été déconnectées.",
+    "noPassword": "Vous vous connectez avec Google : il n’y a pas de mot de passe à modifier.",
+    "deleteTitle": "Supprimer le compte",
+    "deleteBody": "Cette action supprime définitivement votre compte et vous déconnecte. Elle est irréversible.",
+    "deleteConfirmPassword": "Saisissez votre mot de passe pour confirmer",
+    "deleteConfirmCheck": "Je comprends que cette action est irréversible",
+    "deleteButton": "Supprimer mon compte"
+  },
+  "Emails": {
+    "greeting": "Bonjour {name},",
+    "ignore": "Si vous n’êtes pas à l’origine de cette demande, ignorez cet e-mail.",
+    "verifyEmail": {
+      "subject": "Vérifiez votre adresse e-mail",
+      "body": "Confirmez votre adresse e-mail pour activer votre compte Whiteboard.",
+      "expires": "Ce lien expire dans 24 heures.",
+      "action": "Vérifier l’e-mail"
+    },
+    "resetPassword": {
+      "subject": "Réinitialisez votre mot de passe",
+      "body": "Nous avons reçu une demande de réinitialisation de votre mot de passe Whiteboard.",
+      "expires": "Ce lien expire dans 1 heure.",
+      "action": "Réinitialiser le mot de passe"
+    }
   }
 }

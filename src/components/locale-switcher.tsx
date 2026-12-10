@@ -2,8 +2,12 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
-import { useTransition } from "react";
+import { useId, useTransition } from "react";
+import { Label } from "@/components/ui/label";
+import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
 import { routing, type AppLocale } from "@/i18n/routing";
+import { authClient } from "@/lib/auth-client";
+import { setLocaleCookie } from "@/lib/locale-cookie";
 
 // Each language is named in its own language, so these are intentionally not translated.
 const LANGUAGE_NAMES: Record<AppLocale, string> = {
@@ -13,33 +17,32 @@ const LANGUAGE_NAMES: Record<AppLocale, string> = {
   zh: "中文",
 };
 
-export function LocaleSwitcher() {
+/** `persist` also saves the choice to the signed-in user's profile (used for emails and future sign-ins). */
+export function LocaleSwitcher({ persist = false }: { persist?: boolean }) {
   const t = useTranslations("LocaleSwitcher");
   const locale = useLocale();
   const router = useRouter();
+  const id = useId();
   const [pending, startTransition] = useTransition();
 
-  function onChange(next: string) {
-    // NEXT_LOCALE is the cookie the next-intl proxy reads; the server re-validates the value.
-    document.cookie = `NEXT_LOCALE=${next}; path=/; max-age=31536000; samesite=lax`;
-    startTransition(() => router.refresh());
+  function onChange(next: AppLocale) {
+    setLocaleCookie(next);
+    startTransition(async () => {
+      if (persist) await authClient.updateUser({ locale: next });
+      router.refresh();
+    });
   }
 
   return (
-    <label className="flex items-center gap-2 text-sm">
-      <span className="text-muted-foreground">{t("label")}</span>
-      <select
-        value={locale}
-        disabled={pending}
-        onChange={(e) => onChange(e.target.value)}
-        className="h-9 rounded-md border border-border bg-background px-2 focus-visible:outline-2 focus-visible:outline-primary"
-      >
+    <div className="grid gap-1.5">
+      <Label htmlFor={id}>{t("label")}</Label>
+      <NativeSelect id={id} value={locale} disabled={pending} onChange={(e) => onChange(e.target.value as AppLocale)}>
         {routing.locales.map((l) => (
-          <option key={l} value={l} lang={l}>
+          <NativeSelectOption key={l} value={l} lang={l}>
             {LANGUAGE_NAMES[l]}
-          </option>
+          </NativeSelectOption>
         ))}
-      </select>
-    </label>
+      </NativeSelect>
+    </div>
   );
 }

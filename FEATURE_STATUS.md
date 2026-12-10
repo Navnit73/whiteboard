@@ -10,7 +10,7 @@ Legend:
 - ⛔ **Blocked**: say what it is waiting on
 - ⏸️ **Deferred**: out of current scope, to be added later
 
-_Last updated: 2026-12-10 (Phase 0: app scaffolded, i18n working, CI written)_
+_Last updated: 2026-12-10 (Phase 1 done: auth, roles, settings)_
 
 **Current scope:** the app only, in English, French, German and Chinese, with DeepSeek for AI. Payments and the marketing site and SEO are deferred (listed at the bottom).
 
@@ -19,7 +19,7 @@ _Last updated: 2026-12-10 (Phase 0: app scaffolded, i18n working, CI written)_
 |---|---|---|
 | Project docs and trackers | ✅ | |
 | Next.js app scaffold | ✅ | Next 16.5.1, React 19.3.1, Cache Components |
-| Design system and themes | 🟡 | Colour tokens and system dark mode done. shadcn components and a manual toggle come in Phase 1 |
+| Design system and themes | ✅ | Tokens, shadcn/ui (Base UI) components, light/dark/system theme saved per browser |
 | Lint, typecheck and test tooling | ✅ | `lint`, `typecheck`, `test`, `test:e2e` all pass locally |
 | CI | 🟡 | `.github/workflows/ci.yml` written; first GitHub run not yet checked |
 
@@ -27,25 +27,27 @@ _Last updated: 2026-12-10 (Phase 0: app scaffolded, i18n working, CI written)_
 | Feature | Status | Notes |
 |---|---|---|
 | i18n framework (next-intl) and locale detection | ✅ | Cookie, then Accept-Language, then `en`. E2E tested |
-| Language switcher and saved user preference | 🟡 | Switcher and cookie work (E2E). Saving the choice to the user profile comes in Phase 1 |
+| Language switcher and saved user preference | ✅ | Saved to the account from Settings and restored on login (E2E) |
 | English (`en`), the source language | ✅ | Covers the current screens only |
 | French (`fr`) | 🟡 | Draft translations; need human review |
 | German (`de`) | 🟡 | Draft translations; need human review |
 | Chinese, Simplified (`zh`) | 🟡 | Draft translations; need human review. Noto Sans SC fallback loaded |
-| Translated emails and templates | ⬜ | |
+| Translated emails and templates | 🟡 | Auth emails translated. Templates come in Phase 8 |
 | Locale-aware number and date formatting | ⬜ | |
 | Missing-key CI check | ✅ | `tests/unit/messages.test.ts` |
 
 ## Authentication & users
 | Feature | Status | Notes |
 |---|---|---|
-| Email/password registration and login | ⬜ | |
-| Google login | ⬜ | Needs Google OAuth credentials |
-| Email verification | ⬜ | Needs Resend key |
-| Password reset | ⬜ | Needs Resend key |
-| Roles and RBAC (admin, teacher, student) | ⬜ | |
-| Profile, avatar, settings | ⬜ | |
-| Account deletion | ⬜ | |
+| Email/password registration and login | ✅ | Better Auth. Integration and E2E tested |
+| Google login | 🟡 | Wired up and shown only when configured. **Not tested**: needs Google OAuth credentials |
+| Email verification | 🟡 | Flow E2E-tested through the file outbox. **Sending via Resend not tested**: needs `RESEND_API_KEY` and a verified domain |
+| Password reset | 🟡 | Same as above: flow tested, Resend delivery not tested |
+| Roles and RBAC (admin, teacher, student) | ✅ | Self-promotion to admin blocked (tested). `requireBoardAccess` comes with boards |
+| Auth rate limiting | ✅ | Per IP, database-backed, E2E tested. Needs a correct proxy setup (docs/DEPLOYMENT.md) |
+| Profile and settings | ✅ | Name, language, theme, password |
+| Avatar | 🟡 | Google picture stored. Upload needs R2 (Phase 3) |
+| Account deletion | 🟡 | Deletes auth data (tested). Must also delete boards and files once those exist (Phase 3) |
 
 ## Whiteboard editor
 | Feature | Status | Notes |
@@ -139,20 +141,20 @@ _Last updated: 2026-12-10 (Phase 0: app scaffolded, i18n working, CI written)_
 | Feature | Status | Notes |
 |---|---|---|
 | Responsive and mobile editor | ⬜ | |
-| Rate limiting | ⬜ | |
-| Structured logging | ⬜ | |
+| Rate limiting | 🟡 | Auth endpoints done. Other APIs when added |
+| Structured logging | ✅ | `src/lib/logger.ts` (JSON lines) |
 | Secure uploads | ⬜ | |
-| Deployment guide | ⬜ | |
+| Deployment guide | 🟡 | docs/DEPLOYMENT.md covers the app, MongoDB and email so far |
 
 ## Needs external credentials or configuration
 Fill this in as integrations are built.
 
 | Integration | Env vars | Tested against the real service? |
 |---|---|---|
-| MongoDB | `MONGODB_URI` | ⬜ |
-| Auth.js | `AUTH_SECRET` | ⬜ |
-| Google OAuth | `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET` | ⬜ |
-| Resend | `RESEND_API_KEY` | ⬜ |
+| MongoDB | `MONGODB_URI` | 🟡 Tested against an in-memory replica set (same driver and server). Not yet against Atlas |
+| Better Auth | `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL` | ✅ |
+| Google OAuth | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | ⬜ |
+| Resend | `RESEND_API_KEY`, `EMAIL_FROM` | ⬜ |
 | Cloudflare R2 | `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET` | ⬜ |
 | DeepSeek | `DEEPSEEK_API_KEY`, `DEEPSEEK_BASE_URL`, `DEEPSEEK_MODEL` | ⬜ |
 

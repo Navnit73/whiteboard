@@ -3,11 +3,134 @@
     "title": "Whiteboard",
     "description": "用于数学教学的在线白板。"
   },
-  "Home": {
-    "title": "Whiteboard",
-    "tagline": "直观地教授数学。随时随地。"
+  "Common": {
+    "appName": "Whiteboard",
+    "loading": "加载中…",
+    "save": "保存",
+    "saving": "正在保存…",
+    "saved": "已保存"
   },
   "LocaleSwitcher": {
     "label": "语言"
+  },
+  "Theme": {
+    "label": "主题",
+    "light": "浅色",
+    "dark": "深色",
+    "system": "跟随系统"
+  },
+  "Roles": {
+    "admin": "管理员",
+    "teacher": "教师",
+    "student": "学生"
+  },
+  "Auth": {
+    "email": "电子邮箱",
+    "password": "密码",
+    "or": "或",
+    "google": "使用 Google 继续",
+    "backToLogin": "返回登录",
+    "login": {
+      "title": "登录",
+      "subtitle": "欢迎回来。",
+      "submit": "登录",
+      "forgot": "忘记密码？",
+      "noAccount": "还没有账号？",
+      "register": "立即注册",
+      "verificationSent": "你的邮箱尚未验证。我们已向你发送新的验证链接。"
+    },
+    "register": {
+      "title": "创建账号",
+      "subtitle": "教师和学生均可免费使用。",
+      "name": "姓名",
+      "passwordHint": "至少 8 个字符。",
+      "role": "我是",
+      "submit": "创建账号",
+      "haveAccount": "已有账号？",
+      "login": "登录",
+      "checkInboxTitle": "请查收邮件",
+      "checkInboxBody": "我们已向 {email} 发送验证链接。打开链接即可激活账号。"
+    },
+    "forgot": {
+      "title": "重置密码",
+      "subtitle": "输入你的邮箱，我们会向你发送重置链接。",
+      "submit": "发送重置链接",
+      "sent": "如果 {email} 对应的账号存在，重置链接已发出。"
+    },
+    "reset": {
+      "title": "设置新密码",
+      "password": "新密码",
+      "submit": "更新密码",
+      "done": "密码已更新，请重新登录。",
+      "invalid": "此重置链接无效或已过期。",
+      "requestNew": "重新获取链接"
+    },
+    "verify": {
+      "successTitle": "邮箱已验证",
+      "successBody": "你的账号已激活。",
+      "continue": "前往控制台",
+      "errorTitle": "验证失败",
+      "errorBody": "此验证链接无效或已过期。请登录以获取新的链接。"
+    }
+  },
+  "AuthErrors": {
+    "INVALID_EMAIL_OR_PASSWORD": "邮箱或密码错误。",
+    "EMAIL_NOT_VERIFIED": "请先验证你的邮箱。我们已向你发送新的链接。",
+    "USER_ALREADY_EXISTS": "该邮箱已注册账号。",
+    "PASSWORD_TOO_SHORT": "密码至少需要 8 个字符。",
+    "PASSWORD_TOO_LONG": "密码过长。",
+    "INVALID_PASSWORD": "密码错误。",
+    "INVALID_TOKEN": "此链接无效或已过期。",
+    "TOKEN_EXPIRED": "此链接已过期。",
+    "INVALID_EMAIL": "请输入有效的邮箱地址。",
+    "TOO_MANY_REQUESTS": "尝试次数过多，请稍后再试。",
+    "SESSION_NOT_FRESH": "为了安全，请重新登录后再执行此操作。",
+    "UNKNOWN": "出错了，请重试。"
+  },
+  "Nav": {
+    "main": "主导航",
+    "dashboard": "控制台",
+    "settings": "设置",
+    "signOut": "退出登录"
+  },
+  "Dashboard": {
+    "welcome": "欢迎，{name}",
+    "signedInAs": "当前登录：{email} · {role}"
+  },
+  "Settings": {
+    "title": "设置",
+    "profile": "个人资料",
+    "name": "姓名",
+    "email": "电子邮箱",
+    "role": "角色",
+    "preferences": "偏好设置",
+    "preferencesHint": "邮件也会使用你选择的语言。",
+    "password": "密码",
+    "currentPassword": "当前密码",
+    "newPassword": "新密码",
+    "changePassword": "修改密码",
+    "passwordChanged": "密码已更新，其他设备上的登录已退出。",
+    "noPassword": "你使用 Google 登录，无需修改密码。",
+    "deleteTitle": "删除账号",
+    "deleteBody": "此操作将永久删除你的账号并退出登录，且无法撤销。",
+    "deleteConfirmPassword": "输入密码以确认",
+    "deleteConfirmCheck": "我了解此操作无法撤销",
+    "deleteButton": "删除我的账号"
+  },
+  "Emails": {
+    "greeting": "{name}，你好：",
+    "ignore": "如果这不是你本人的操作，请忽略此邮件。",
+    "verifyEmail": {
+      "subject": "验证你的邮箱",
+      "body": "请确认你的邮箱地址以激活 Whiteboard 账号。",
+      "expires": "此链接 24 小时内有效。",
+      "action": "验证邮箱"
+    },
+    "resetPassword": {
+      "subject": "重置你的密码",
+      "body": "我们收到了重置你的 Whiteboard 密码的请求。",
+      "expires": "此链接 1 小时内有效。",
+      "action": "重置密码"
+    }
   }
 }

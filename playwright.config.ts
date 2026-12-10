@@ -11,7 +11,8 @@ export default defineConfig({
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
   // Tests run against a production build so they match what ships.
   webServer: {
-    command: `npm run build && npm run start -- -p ${PORT}`,
+    env: { PORT: String(PORT) },
+    command: `node scripts/e2e-server.mjs`,
     url: `http://localhost:${PORT}`,
     reuseExistingServer: !process.env.CI,
     timeout: 240_000,

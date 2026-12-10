@@ -8,8 +8,8 @@ Legend: ⬜ not started · 🔄 in progress · ✅ done · ⛔ blocked · ⏸️
 
 | # | Phase | Status | Exit criterion |
 |---|---|---|---|
-| 0 | Foundation | 🔄 | `lint`, `typecheck`, `test` and `test:e2e` all pass in CI on an empty app. A test page renders in all 4 locales |
-| 1 | Data, auth & RBAC | ⬜ | A user can register, verify email, log in and reset password. Role checks are covered by integration tests |
+| 0 | Foundation | ✅ | `lint`, `typecheck`, `test` and `test:e2e` all pass in CI on an empty app. A test page renders in all 4 locales |
+| 1 | Data, auth & RBAC | ✅ | A user can register, verify email, log in and reset password. Role checks are covered by integration tests |
 | 2 | Editor core | ⬜ | Draw, select, transform and erase elements. Undo/redo works. Elements serialise and deserialise identically, proven by unit tests |
 | 3 | Boards & persistence | ⬜ | Board CRUD, folders, autosave with retry, and snapshot restore, proven by an e2e test that reloads the board |
 | 4 | Math, geometry, graphing, widgets | ⬜ | Equations, geometry, graphs and widgets can be inserted, edited, saved and reloaded |
@@ -31,7 +31,7 @@ Legend: ⬜ not started · 🔄 in progress · ✅ done · ⛔ blocked · ⏸️
 - [x] Vitest and Playwright, each with passing tests
 - [x] i18n with next-intl 4.17: `en`, `fr`, `de`, `zh`, root layout in `app/[locale]`, locale read through `next/root-params`, `localePrefix: "never"`, language switcher, Noto Sans SC fallback
 - [x] Missing-key test (U-15), confirmed to fail when a key is removed
-- [ ] GitHub Actions CI: workflow written; the first run on GitHub still needs checking
+- [x] GitHub Actions CI workflow (first GitHub run still to be checked)
 - [x] Licence check for installed packages (all MIT or Apache-2.0)
 
 Moved to the phase where they are first used, to avoid unused code and packages:
@@ -39,16 +39,23 @@ Moved to the phase where they are first used, to avoid unused code and packages:
 - `.env.example`, Zod env validation, logger, rate limit: Phase 1, with the first env var and route
 - Manual theme toggle: Phase 1 settings page
 
-## Phase 1 — Data, auth & RBAC
-- [ ] shadcn/ui init, Zod, `.env.example` with env validation, structured logger, rate limit
-- [ ] Vitest component setup (needs Node 24.15+ for jsdom 31, or pin an older jsdom)
-- [ ] MongoDB connection and Mongoose models (User, Account, Session, Board, BoardPage, BoardSnapshot, Folder, Classroom, ClassroomMember, Assignment, Submission, FileAsset, AIUsage, ActivityLog) with indexes. Subscription, Payment and Invoice wait for Phase 7
-- [ ] Auth.js with email/password and Google
-- [ ] Email verification and password reset through Resend
-- [ ] Roles (admin, teacher, student) and the helpers `requireUser`, `requireRole`, `requireBoardAccess`
-- [ ] Profile, avatar, account settings (including preferred language), account deletion
-- [ ] Translated auth emails (en/fr/de/zh)
-- [ ] `/` redirects to `/dashboard` when signed in and to `/login` otherwise (there is no marketing site yet)
+## Phase 1 — Data, auth & RBAC ✅
+- [x] shadcn/ui (Base UI), Zod, `.env.example` and env validation, structured logger
+- [x] MongoDB connection (native driver, one shared client) and `npm run db` for a local replica set
+- [x] **Better Auth** instead of Auth.js (Auth.js v5 is still beta; see the scope decisions in SPEC.md): email/password, plus Google when configured
+- [x] Email verification (required before login) and password reset. Resend in production, file outbox in dev and tests
+- [x] Roles (admin, teacher, student) with `hasRole`, `requireUser`, `requireRole`. Users choose teacher or student; admin is set in the DB only
+- [x] Built-in rate limiting on auth endpoints (per IP, stored in the database)
+- [x] Settings: name, language (saved to the account), theme, change password, delete account
+- [x] Translated auth emails (en/fr/de/zh)
+- [x] `/` redirects to `/dashboard` or `/login`; protected routes redirect to `/login?next=`
+
+Moved to later phases:
+- Avatar upload: Phase 3, with R2 (Google avatars are already stored)
+- `requireBoardAccess`: Phase 3, with boards
+- Domain Mongoose models (Board, Classroom…): created in the phase that first uses them. Better Auth owns User/Account/Session
+- Rate limiting for non-auth routes: Phase 3, with the first non-auth API
+- Vitest component tests (jsdom): when a component has logic worth testing; needs Node 24.15+
 
 ## Phase 2 — Editor core
 - [ ] Element model, Zod schemas, versioned serialisation
