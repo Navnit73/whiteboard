@@ -1,5 +1,9 @@
 import { getTranslations } from "next-intl/server";
+import { PenLine } from "lucide-react";
+import Link from "next/link";
 import { Suspense } from "react";
+import { buttonVariants } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { requireUser } from "@/server/auth/session";
 import type { Role } from "@/server/auth/rbac";
@@ -9,11 +13,27 @@ export async function generateMetadata() {
   return { title: t("dashboard") };
 }
 
-export default function DashboardPage() {
+export default async function DashboardPage() {
+  const t = await getTranslations("Dashboard");
   return (
-    <Suspense fallback={<Skeleton className="h-16 w-80" />}>
-      <Welcome />
-    </Suspense>
+    <div className="grid gap-8">
+      <Suspense fallback={<Skeleton className="h-16 w-80" />}>
+        <Welcome />
+      </Suspense>
+      <Card className="max-w-sm">
+        <CardHeader>
+          <CardTitle>
+            <h2>{t("scratchpadTitle")}</h2>
+          </CardTitle>
+          <CardDescription>{t("scratchpadBody")}</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <Link href="/scratchpad" className={buttonVariants()}>
+            <PenLine /> {t("openScratchpad")}
+          </Link>
+        </CardContent>
+      </Card>
+    </div>
   );
 }
 

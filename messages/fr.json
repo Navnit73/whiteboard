@@ -95,7 +95,10 @@
   },
   "Dashboard": {
     "welcome": "Bienvenue, {name}",
-    "signedInAs": "Connecté en tant que {email} · {role}"
+    "signedInAs": "Connecté en tant que {email} · {role}",
+    "scratchpadTitle": "Brouillon",
+    "scratchpadBody": "Essayez tous les outils du tableau blanc. Les dessins du brouillon ne sont pas enregistrés.",
+    "openScratchpad": "Ouvrir le brouillon"
   },
   "Settings": {
     "title": "Paramètres",
@@ -131,6 +134,105 @@
       "body": "Nous avons reçu une demande de réinitialisation de votre mot de passe Whiteboard.",
       "expires": "Ce lien expire dans 1 heure.",
       "action": "Réinitialiser le mot de passe"
+    }
+  },
+  "Editor": {
+    "canvasLabel": "Zone de dessin du tableau blanc",
+    "scratchpad": "Brouillon",
+    "notSaved": "Non enregistré",
+    "notSavedHint": "Les dessins du brouillon sont effacés lorsque vous quittez cette page.",
+    "back": "Retour au tableau de bord",
+    "undo": "Annuler",
+    "redo": "Rétablir",
+    "tools": {
+      "label": "Outils",
+      "select": "Sélection",
+      "hand": "Main",
+      "pen": "Stylo",
+      "highlighter": "Surligneur",
+      "eraser": "Gomme",
+      "text": "Texte",
+      "shape": "Formes",
+      "line": "Ligne",
+      "arrow": "Flèche",
+      "sticky": "Note adhésive",
+      "laser": "Pointeur laser"
+    },
+    "props": {
+      "label": "Propriétés",
+      "color": "Couleur",
+      "customColor": "Couleur personnalisée",
+      "fill": "Remplissage",
+      "noFill": "Sans remplissage",
+      "width": "Épaisseur",
+      "opacity": "Opacité",
+      "fontSize": "Taille de police",
+      "font": "Police",
+      "fonts": {
+        "sans": "Sans empattement",
+        "serif": "Avec empattement",
+        "mono": "Chasse fixe"
+      },
+      "bold": "Gras",
+      "italic": "Italique",
+      "align": {
+        "left": "Aligner à gauche",
+        "center": "Centrer",
+        "right": "Aligner à droite"
+      },
+      "shape": "Forme",
+      "shapes": {
+        "rect": "Rectangle",
+        "rounded": "Rectangle arrondi",
+        "ellipse": "Ellipse",
+        "triangle": "Triangle",
+        "polygon": "Polygone"
+      },
+      "sides": "Côtés",
+      "dash": "Pointillés",
+      "startArrow": "Flèche au début",
+      "endArrow": "Flèche à la fin",
+      "stickyColor": "Couleur de la note",
+      "stickyColors": {
+        "yellow": "Jaune",
+        "pink": "Rose",
+        "green": "Vert",
+        "blue": "Bleu",
+        "purple": "Violet"
+      },
+      "eraserMode": "Effacer",
+      "eraserModes": {
+        "object": "Objets entiers",
+        "stroke": "Parties de traits"
+      },
+      "eraserSize": "Taille de la gomme",
+      "arrange": "Disposition",
+      "bringToFront": "Mettre au premier plan",
+      "sendToBack": "Mettre à l’arrière-plan",
+      "duplicate": "Dupliquer",
+      "delete": "Supprimer"
+    },
+    "pages": {
+      "label": "Pages",
+      "add": "Ajouter une page",
+      "defaultName": "Page {n}",
+      "copyName": "{name} (copie)",
+      "rename": "Renommer la page",
+      "duplicate": "Dupliquer la page",
+      "moveUp": "Monter",
+      "moveDown": "Descendre",
+      "delete": "Supprimer la page",
+      "previous": "Page précédente",
+      "next": "Page suivante",
+      "position": "Page {current} sur {total}"
+    },
+    "view": {
+      "zoomIn": "Zoom avant",
+      "zoomOut": "Zoom arrière",
+      "resetZoom": "Réinitialiser le zoom à 100 %",
+      "fit": "Ajuster à l’écran",
+      "grid": "Afficher la grille",
+      "snap": "Aimanter à la grille"
     }
   }
 }

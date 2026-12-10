@@ -18,6 +18,8 @@ const env = {
   RESEND_API_KEY: "",
   GOOGLE_CLIENT_ID: "",
   GOOGLE_CLIENT_SECRET: "",
+  // Exposes window.__whiteboard (read access to the board) for editor tests. Inlined at build time.
+  NEXT_PUBLIC_E2E: "1",
 };
 
 const run = (cmd, args) =>

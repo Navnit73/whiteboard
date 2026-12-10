@@ -10,7 +10,7 @@ Legend: ⬜ not started · 🔄 in progress · ✅ done · ⛔ blocked · ⏸️
 |---|---|---|---|
 | 0 | Foundation | ✅ | `lint`, `typecheck`, `test` and `test:e2e` all pass in CI on an empty app. A test page renders in all 4 locales |
 | 1 | Data, auth & RBAC | ✅ | A user can register, verify email, log in and reset password. Role checks are covered by integration tests |
-| 2 | Editor core | ⬜ | Draw, select, transform and erase elements. Undo/redo works. Elements serialise and deserialise identically, proven by unit tests |
+| 2 | Editor core | ✅ | Draw, select, transform and erase elements. Undo/redo works. Elements serialise and deserialise identically, proven by unit tests |
 | 3 | Boards & persistence | ⬜ | Board CRUD, folders, autosave with retry, and snapshot restore, proven by an e2e test that reloads the board |
 | 4 | Math, geometry, graphing, widgets | ⬜ | Equations, geometry, graphs and widgets can be inserted, edited, saved and reloaded |
 | 5 | Classrooms & real-time collaboration | ⬜ | Two authenticated Playwright browser contexts edit the same board, and the server rejects writes that lack permission |
@@ -57,16 +57,22 @@ Moved to later phases:
 - Rate limiting for non-auth routes: Phase 3, with the first non-auth API
 - Vitest component tests (jsdom): when a component has logic worth testing; needs Node 24.15+
 
-## Phase 2 — Editor core
-- [ ] Element model, Zod schemas, versioned serialisation
-- [ ] Yjs document store and a separate UI store
-- [ ] Infinite canvas with pan and zoom (mouse, touch, pinch)
-- [ ] Tools: select, hand, pen (pressure), highlighter, eraser (object and stroke), text, shapes, line, arrow, sticky note, image, laser
-- [ ] Selection, multi-select, transform (move, resize, rotate), snap to grid
-- [ ] Copy, paste, duplicate, delete, keyboard shortcuts
-- [ ] Undo/redo
-- [ ] Multiple pages and a page panel
-- [ ] Properties panel
+## Phase 2 — Editor core ✅
+- [x] Element model (stroke, shape, line/arrow, text, sticky), Zod schemas, versioned snapshot format with migration hook
+- [x] `BoardDoc` on Yjs (one Y.Map per element, so concurrent field edits merge) and a separate UI store
+- [x] Infinite canvas: wheel pan, Ctrl/⌘ or trackpad-pinch zoom, Space/middle-button/hand pan, two-finger pinch on touch
+- [x] Tools: select, hand, pen (real stylus pressure, otherwise simulated), highlighter, eraser (whole objects or parts of strokes), text, shapes (rect, rounded, ellipse, triangle, polygon), line, arrow/double arrow, sticky note, laser
+- [x] Selection: click, Shift-click, marquee; move, resize and rotate (Konva Transformer); snap to grid
+- [x] Copy/cut/paste (system clipboard, validated), duplicate, delete, nudge, z-order, keyboard shortcuts
+- [x] Undo/redo: one step per action, only your own changes
+- [x] Multiple pages: add, rename, duplicate, reorder, delete, navigate
+- [x] Properties panel for the selection or the current tool
+- [x] `/scratchpad`: unsaved board for trying the editor (saved boards come in Phase 3)
+
+Moved:
+- Image tool: Phase 3 (images go to R2, not inside the board document)
+- Ruler: Phase 4 with the other maths tools
+- Live preview of other users' strokes while they draw: Phase 5 (awareness)
 
 ## Phase 3 — Boards & persistence
 - [ ] Board CRUD, rename, duplicate, soft delete and restore

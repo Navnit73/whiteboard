@@ -4,7 +4,7 @@ import { type NextRequest, NextResponse } from "next/server";
 import { routing } from "./i18n/routing";
 
 const intl = createMiddleware(routing);
-const PROTECTED = ["/dashboard", "/board", "/classroom", "/admin"];
+const PROTECTED = ["/dashboard", "/scratchpad", "/board", "/classroom", "/admin"];
 
 const isProtected = (path: string) => PROTECTED.some((p) => path === p || path.startsWith(`${p}/`));
 

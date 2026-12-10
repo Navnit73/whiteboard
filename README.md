@@ -3,7 +3,7 @@
 > An online teaching whiteboard and interactive mathematics platform for teachers, tutors and students.
 > Draw, write equations, build geometry and graphs, and teach live with real-time collaboration.
 
-**Status:** 🚧 Pre-alpha. Phases 0–1 are built: foundation, four languages, and accounts (sign-up, email verification, login, password reset, roles, settings). The whiteboard editor is next. See [FEATURE_STATUS.md](FEATURE_STATUS.md) for the real state of each feature and [docs/PHASES.md](docs/PHASES.md) for the roadmap.
+**Status:** 🚧 Pre-alpha. Phases 0–2 are built: foundation, four languages, accounts, and the whiteboard editor (try it at `/scratchpad`; drawings are not saved yet). Saved boards are next. See [FEATURE_STATUS.md](FEATURE_STATUS.md) for the real state of each feature and [docs/PHASES.md](docs/PHASES.md) for the roadmap.
 
 `Whiteboard` is a working name. The final product name is still to be chosen.
 

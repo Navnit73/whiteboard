@@ -27,7 +27,9 @@
   --border: oklch(0.92 0.004 286.3);
   --input: oklch(0.92 0.004 286.3);
   --ring: oklch(0.585 0.233 277.12);
+  /* The board surface stays light in both themes: ink colours are shared data and must read the same for everyone. */
   --canvas: oklch(0.985 0.001 286.4);
+  --canvas-dot: oklch(0.85 0.004 286.3);
 }
 
 .dark {
@@ -50,7 +52,6 @@
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
   --ring: oklch(0.585 0.233 277.12);
-  --canvas: oklch(0.18 0.005 285.8);
 }
 
 @theme inline {

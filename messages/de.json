@@ -95,7 +95,10 @@
   },
   "Dashboard": {
     "welcome": "Willkommen, {name}",
-    "signedInAs": "Angemeldet als {email} · {role}"
+    "signedInAs": "Angemeldet als {email} · {role}",
+    "scratchpadTitle": "Notizblock",
+    "scratchpadBody": "Probieren Sie alle Whiteboard-Werkzeuge aus. Zeichnungen im Notizblock werden nicht gespeichert.",
+    "openScratchpad": "Notizblock öffnen"
   },
   "Settings": {
     "title": "Einstellungen",
@@ -131,6 +134,105 @@
       "body": "Wir haben eine Anfrage zum Zurücksetzen Ihres Whiteboard-Passworts erhalten.",
       "expires": "Dieser Link ist 1 Stunde gültig.",
       "action": "Passwort zurücksetzen"
+    }
+  },
+  "Editor": {
+    "canvasLabel": "Whiteboard-Zeichenfläche",
+    "scratchpad": "Notizblock",
+    "notSaved": "Nicht gespeichert",
+    "notSavedHint": "Zeichnungen im Notizblock werden gelöscht, wenn Sie diese Seite verlassen.",
+    "back": "Zurück zum Dashboard",
+    "undo": "Rückgängig",
+    "redo": "Wiederholen",
+    "tools": {
+      "label": "Werkzeuge",
+      "select": "Auswählen",
+      "hand": "Hand",
+      "pen": "Stift",
+      "highlighter": "Textmarker",
+      "eraser": "Radiergummi",
+      "text": "Text",
+      "shape": "Formen",
+      "line": "Linie",
+      "arrow": "Pfeil",
+      "sticky": "Haftnotiz",
+      "laser": "Laserpointer"
+    },
+    "props": {
+      "label": "Eigenschaften",
+      "color": "Farbe",
+      "customColor": "Eigene Farbe",
+      "fill": "Füllung",
+      "noFill": "Keine Füllung",
+      "width": "Stärke",
+      "opacity": "Deckkraft",
+      "fontSize": "Schriftgröße",
+      "font": "Schrift",
+      "fonts": {
+        "sans": "Serifenlos",
+        "serif": "Serif",
+        "mono": "Festbreite"
+      },
+      "bold": "Fett",
+      "italic": "Kursiv",
+      "align": {
+        "left": "Linksbündig",
+        "center": "Zentriert",
+        "right": "Rechtsbündig"
+      },
+      "shape": "Form",
+      "shapes": {
+        "rect": "Rechteck",
+        "rounded": "Abgerundetes Rechteck",
+        "ellipse": "Ellipse",
+        "triangle": "Dreieck",
+        "polygon": "Vieleck"
+      },
+      "sides": "Seiten",
+      "dash": "Gestrichelt",
+      "startArrow": "Pfeil am Anfang",
+      "endArrow": "Pfeil am Ende",
+      "stickyColor": "Notizfarbe",
+      "stickyColors": {
+        "yellow": "Gelb",
+        "pink": "Rosa",
+        "green": "Grün",
+        "blue": "Blau",
+        "purple": "Lila"
+      },
+      "eraserMode": "Radieren",
+      "eraserModes": {
+        "object": "Ganze Objekte",
+        "stroke": "Teile von Strichen"
+      },
+      "eraserSize": "Radiergröße",
+      "arrange": "Anordnen",
+      "bringToFront": "In den Vordergrund",
+      "sendToBack": "In den Hintergrund",
+      "duplicate": "Duplizieren",
+      "delete": "Löschen"
+    },
+    "pages": {
+      "label": "Seiten",
+      "add": "Seite hinzufügen",
+      "defaultName": "Seite {n}",
+      "copyName": "{name} (Kopie)",
+      "rename": "Seite umbenennen",
+      "duplicate": "Seite duplizieren",
+      "moveUp": "Nach oben",
+      "moveDown": "Nach unten",
+      "delete": "Seite löschen",
+      "previous": "Vorherige Seite",
+      "next": "Nächste Seite",
+      "position": "Seite {current} von {total}"
+    },
+    "view": {
+      "zoomIn": "Vergrößern",
+      "zoomOut": "Verkleinern",
+      "resetZoom": "Zoom auf 100 % zurücksetzen",
+      "fit": "An Inhalt anpassen",
+      "grid": "Raster anzeigen",
+      "snap": "Am Raster ausrichten"
     }
   }
 }

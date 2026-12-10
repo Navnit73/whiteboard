@@ -10,7 +10,7 @@ Legend:
 - ⛔ **Blocked**: say what it is waiting on
 - ⏸️ **Deferred**: out of current scope, to be added later
 
-_Last updated: 2026-12-10 (Phase 1 done: auth, roles, settings)_
+_Last updated: 2026-12-10 (Phase 2 done: editor core on /scratchpad)_
 
 **Current scope:** the app only, in English, French, German and Chinese, with DeepSeek for AI. Payments and the marketing site and SEO are deferred (listed at the bottom).
 
@@ -52,22 +52,24 @@ _Last updated: 2026-12-10 (Phase 1 done: auth, roles, settings)_
 ## Whiteboard editor
 | Feature | Status | Notes |
 |---|---|---|
-| Element model and serialisation | ⬜ | |
-| Infinite canvas, pan and zoom | ⬜ | |
-| Pen (pressure) and highlighter | ⬜ | |
-| Eraser (object and stroke) | ⬜ | |
-| Shapes, line, arrow, double arrow | ⬜ | |
-| Text (font, size, bold, italic, alignment, colour) | ⬜ | |
-| Sticky notes | ⬜ | |
-| Image upload | ⬜ | Needs R2 |
-| Select, multi-select, transform | ⬜ | |
-| Snap to grid | ⬜ | |
-| Copy, paste, duplicate, delete | ⬜ | |
-| Keyboard shortcuts | ⬜ | |
-| Undo/redo | ⬜ | |
-| Multiple pages | ⬜ | |
-| Laser pointer, ruler, hand tool | ⬜ | |
-| Properties panel | ⬜ | |
+| Element model and serialisation | ✅ | Zod-validated, versioned; round-trips through JSON and Yjs updates (unit tested) |
+| Infinite canvas, pan and zoom | ✅ | Wheel, Ctrl/pinch zoom, Space/middle/hand pan, touch pinch |
+| Pen (pressure) and highlighter | 🟡 | Works with mouse and touch (E2E). **Real stylus pressure not tested on a device** |
+| Eraser (object and stroke) | ✅ | One undo step per gesture |
+| Shapes, line, arrow, double arrow | ✅ | Rect, rounded rect, ellipse/circle (Shift), triangle, polygon (3–12 sides), dashed |
+| Text (font, size, bold, italic, alignment, colour) | ✅ | Edited in place; empty text is discarded |
+| Sticky notes | ✅ | 5 colours, editable, resizable |
+| Image upload | ⬜ | Phase 3 (needs R2) |
+| Select, multi-select, transform | ✅ | Click, Shift-click, marquee; move, resize, rotate (snaps to 45°) |
+| Snap to grid | ✅ | Toggle in the bottom bar; applies to drawing shapes and moving |
+| Copy, paste, duplicate, delete | ✅ | System clipboard; pasted data is validated and gets new ids |
+| Keyboard shortcuts | ✅ | Tools V H P I E T R L A N K, Ctrl+Z/Y/A/C/X/V/D, Delete, arrows, +/−/0, Shift+1, PageUp/Down |
+| Undo/redo | ✅ | Per action; only the local user's changes (ready for collaboration) |
+| Multiple pages | ✅ | Add, rename, duplicate, reorder, delete |
+| Laser pointer, hand tool | ✅ | Laser is local only until Phase 5 |
+| Ruler | ⬜ | Phase 4 |
+| Properties panel | ✅ | Selection or current tool; colour, fill, thickness, opacity, fonts, arrows, z-order |
+| Board surface in dark mode | ✅ | Stays light in both themes so shared ink colours read the same for everyone |
 
 ## Boards
 | Feature | Status | Notes |

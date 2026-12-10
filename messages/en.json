@@ -95,7 +95,10 @@
   },
   "Dashboard": {
     "welcome": "Welcome, {name}",
-    "signedInAs": "Signed in as {email} · {role}"
+    "signedInAs": "Signed in as {email} · {role}",
+    "scratchpadTitle": "Scratchpad",
+    "scratchpadBody": "Try every whiteboard tool. Scratchpad drawings are not saved.",
+    "openScratchpad": "Open scratchpad"
   },
   "Settings": {
     "title": "Settings",
@@ -131,6 +134,105 @@
       "body": "We received a request to reset your Whiteboard password.",
       "expires": "This link expires in 1 hour.",
       "action": "Reset password"
+    }
+  },
+  "Editor": {
+    "canvasLabel": "Whiteboard canvas",
+    "scratchpad": "Scratchpad",
+    "notSaved": "Not saved",
+    "notSavedHint": "Scratchpad drawings are cleared when you leave this page.",
+    "back": "Back to dashboard",
+    "undo": "Undo",
+    "redo": "Redo",
+    "tools": {
+      "label": "Tools",
+      "select": "Select",
+      "hand": "Hand",
+      "pen": "Pen",
+      "highlighter": "Highlighter",
+      "eraser": "Eraser",
+      "text": "Text",
+      "shape": "Shapes",
+      "line": "Line",
+      "arrow": "Arrow",
+      "sticky": "Sticky note",
+      "laser": "Laser pointer"
+    },
+    "props": {
+      "label": "Properties",
+      "color": "Colour",
+      "customColor": "Custom colour",
+      "fill": "Fill",
+      "noFill": "No fill",
+      "width": "Thickness",
+      "opacity": "Opacity",
+      "fontSize": "Font size",
+      "font": "Font",
+      "fonts": {
+        "sans": "Sans",
+        "serif": "Serif",
+        "mono": "Mono"
+      },
+      "bold": "Bold",
+      "italic": "Italic",
+      "align": {
+        "left": "Align left",
+        "center": "Align centre",
+        "right": "Align right"
+      },
+      "shape": "Shape",
+      "shapes": {
+        "rect": "Rectangle",
+        "rounded": "Rounded rectangle",
+        "ellipse": "Ellipse",
+        "triangle": "Triangle",
+        "polygon": "Polygon"
+      },
+      "sides": "Sides",
+      "dash": "Dashed",
+      "startArrow": "Arrow at start",
+      "endArrow": "Arrow at end",
+      "stickyColor": "Note colour",
+      "stickyColors": {
+        "yellow": "Yellow",
+        "pink": "Pink",
+        "green": "Green",
+        "blue": "Blue",
+        "purple": "Purple"
+      },
+      "eraserMode": "Erase",
+      "eraserModes": {
+        "object": "Whole objects",
+        "stroke": "Parts of strokes"
+      },
+      "eraserSize": "Eraser size",
+      "arrange": "Arrange",
+      "bringToFront": "Bring to front",
+      "sendToBack": "Send to back",
+      "duplicate": "Duplicate",
+      "delete": "Delete"
+    },
+    "pages": {
+      "label": "Pages",
+      "add": "Add page",
+      "defaultName": "Page {n}",
+      "copyName": "{name} (copy)",
+      "rename": "Rename page",
+      "duplicate": "Duplicate page",
+      "moveUp": "Move up",
+      "moveDown": "Move down",
+      "delete": "Delete page",
+      "previous": "Previous page",
+      "next": "Next page",
+      "position": "Page {current} of {total}"
+    },
+    "view": {
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "resetZoom": "Reset zoom to 100%",
+      "fit": "Zoom to fit",
+      "grid": "Show grid",
+      "snap": "Snap to grid"
     }
   }
 }

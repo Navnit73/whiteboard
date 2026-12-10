@@ -78,6 +78,16 @@ Key decisions:
 - **Persistence:** Hocuspocus stores Yjs updates and snapshots in MongoDB. `Board` keeps metadata, `BoardPage` keeps page data, and `BoardSnapshot` keeps point-in-time recovery copies. Large binaries such as images and PDFs go to R2 behind signed URLs.
 - **Tools and renderers are independent modules** registered in one map, so adding a tool never changes the canvas component.
 
+## Editor (`src/editor/`)
+
+- `model/`: Zod schemas for every element type and the versioned `BoardSnapshot`. **Bump `SCHEMA_VERSION` and add a migration in `snapshot.ts` whenever the stored format changes.** Never trust board data: imports, clipboard and remote data are parsed with these schemas.
+- `store/board-doc.ts`: `BoardDoc` owns the Y.Doc (`pageOrder` array plus `pages` map; each element is its own Y.Map). All writes go through it (validated). `getElements()` returns cached arrays and objects, so renderers can rely on reference equality. Use `board.batch()` to make several writes one undo step.
+- `store/ui-store.ts`: UI-only state (tool, selection, viewport, gesture previews). It is never saved.
+- `tools/`: one object per tool with `onDown/onMove/onUp(ctx, pointer)` in world coordinates. Gestures render transient state and write to the board **once** on release (one undo step). `style.ts` maps the generic style keys used by the panel to each element type's fields.
+- `components/`: `Canvas` routes pointer, wheel, pinch and pan; `renderers/` draw one element type each; `Editor` composes everything and takes the `BoardDoc` as a prop (the page decides where it comes from).
+- `actions.ts`: commands shared by shortcuts, toolbars and panels.
+- Tests: geometry, model, store and style are unit-tested; tools and canvas through `tests/e2e/editor.spec.ts` using `window.__whiteboard`, which exists only in builds with `NEXT_PUBLIC_E2E=1`.
+
 ## Conventions
 
 - Server Components by default. Add `"use client"` only for interactive parts.
@@ -123,13 +133,11 @@ Testing notes:
 
 | Package | Expected licence | Verified? |
 |---|---|---|
-| konva / react-konva | MIT | ⬜ |
-| perfect-freehand | MIT | ⬜ |
 | mathlive | MIT | ⬜ |
 | katex | MIT | ⬜ |
 | jsxgraph | LGPL-3.0 / MIT dual | ⬜ (confirm MIT option applies) |
 | mathjs | Apache-2.0 | ⬜ |
-| yjs / @hocuspocus/* | MIT | ⬜ |
+| @hocuspocus/* | MIT | ⬜ |
 | pdfjs-dist | Apache-2.0 | ⬜ |
 | next-intl / use-intl | MIT | ✅ 4.17.1 |
 | better-auth | MIT | ✅ 1.7.30 (telemetry off by default) |
@@ -137,6 +145,9 @@ Testing notes:
 | zod | MIT | ✅ 4.6.7 |
 | @base-ui/react, class-variance-authority, cn, lucide-react, tw-animate-css (via shadcn) | MIT / Apache-2.0 / ISC | ✅ |
 | mongodb-memory-server (dev only) | MIT | ✅ 12.0.0 |
+| konva / react-konva | MIT | ✅ 10.14.0 / 19.3.2 |
+| perfect-freehand | MIT | ✅ 1.2.3 |
+| yjs | MIT | ✅ 13.6.33 |
 | next, react, react-dom | MIT | ✅ 16.5.1 / 19.3.1 |
 | tailwindcss, @tailwindcss/turbopack | MIT | ✅ 4.3.3 |
 | vitest | MIT | ✅ 5.1.2 |
