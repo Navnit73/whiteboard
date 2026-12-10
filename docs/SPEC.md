@@ -4,6 +4,16 @@ The master requirements for the online teaching and maths whiteboard SaaS. This 
 
 **Goal:** a commercially deployable product, not a UI demo. Build working functionality, not static screens.
 
+## Scope decisions (2026-12-10)
+These override the sections below wherever they conflict.
+
+| Decision | Detail |
+|---|---|
+| **App only for now** | Build the application: auth, dashboard, editor, classrooms, admin. Sections 3 (public routes), 4 (landing page) and 24 (SEO) are **deferred**. `/` redirects to `/dashboard` or `/login`. |
+| **Payments deferred** | Section 17 and the Subscription, Payment and Invoice models are **deferred**. Until then every user gets every feature, and limits are set with env vars. |
+| **AI provider: DeepSeek** | Section 15 uses DeepSeek behind a provider interface that can be swapped. The API is OpenAI-compatible; verify the current base URL and model names when implementing. |
+| **Multilingual** | The whole UI, emails, templates and AI responses come in **English (default), French, German and Chinese (Simplified)**. See section 28. |
+
 ## 1. Stack
 - **Frontend:** Next.js 16 App Router, React 19, TypeScript, Tailwind CSS v4, shadcn/ui, Lucide React, React Hook Form, Zod
 - **Whiteboard:** react-konva/Konva, perfect-freehand, MathLive, KaTeX, JSXGraph, mathjs
@@ -71,7 +81,7 @@ Fullscreen, hidden toolbar, page navigation, laser pointer, follow-teacher viewp
 PNG, SVG (where supported), PDF, multi-page export. PDF import, page navigation, annotation with preserved positions, annotated PDF export. Equations must render correctly in exports.
 
 ## 15. AI
-A modular provider abstraction that can be swapped. Features: maths explanations, step-by-step solutions, worksheets, quizzes, handwriting recognition, handwriting to LaTeX, lesson summaries, practice questions. Calls run server-side, keys live in env vars, usage is limited by plan. **Do not make up maths answers.** Validate them where possible.
+**Provider: DeepSeek** (see scope decisions). A modular provider abstraction that can be swapped. Features: maths explanations, step-by-step solutions, worksheets, quizzes, handwriting recognition, handwriting to LaTeX, lesson summaries, practice questions. Calls run server-side, keys live in env vars, usage is limited by plan. **Do not make up maths answers.** Validate them where possible.
 
 ## 16. Auth and users
 Email/password, login, Google, email verification, password reset, sessions, profile, avatar, settings, account deletion. Roles: **Admin, Teacher, Student**. Authorisation is server-side.
@@ -110,6 +120,17 @@ Auth, board creation, persistence, serialisation, drawing, undo/redo, equation r
 
 ## 26. Implementation rules
 Inspect before changing anything. Keep working code. Plan, then build in modules. No placeholder buttons, fake features, hardcoded auth or payment success, or mock data in production. Loading, error, success and empty states. Real persistence. Modular components and strict TypeScript, with no `any` where it can be avoided. Error handling and env vars. Document setup and deployment. Add indexes. Run lint, typecheck and tests, and fix failures before calling a feature done. Keep [FEATURE_STATUS.md](../FEATURE_STATUS.md) current. Do not claim an external integration works until it has been tested. If the work runs over one session, continue from FEATURE_STATUS.md.
+
+## 28. Internationalisation (i18n)
+- **Locales:** `en` (default), `fr`, `de`, `zh` (Simplified Chinese). New locales are added by dropping in a message file and nothing else.
+- **Library:** next-intl (check App Router and React 19 support and its MIT licence before adding).
+- **Locale choice:** the user's saved preference, then a cookie, then the browser's `Accept-Language`, then `en`. There is no locale prefix in app URLs, because the app does not need SEO.
+- **Coverage:** all UI text, validation errors (Zod messages), emails, template titles and content, toasts, empty states, and AI prompts and responses (DeepSeek is told to reply in the user's language).
+- **Formatting:** dates, numbers and percentages use `Intl` with the active locale, including the decimal separator in maths widgets (`0.5` vs `0,5`). LaTeX and KaTeX output does not change with locale.
+- **MathLive:** set its virtual keyboard and menu locale to match.
+- **Fonts:** a CJK fallback (for example Noto Sans SC) for Chinese.
+- **Layout:** leave room for longer German strings and do not hardcode widths. No RTL language for now.
+- **Quality:** a CI test fails when any locale is missing a key that `en` has. Machine-drafted translations are marked for human review.
 
 ## 27. Deliverables
 Source code, a working frontend and backend, DB models, auth, editor, maths tools, collaboration, export/import, subscriptions, admin, SEO, `.env.example`, DB setup, local dev guide, production deployment guide, testing docs, FEATURE_STATUS.md, plus a final report of what is complete and what still needs credentials or deployment configuration.

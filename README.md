@@ -21,9 +21,11 @@
 | **Classrooms** | Invite links, teacher/student roles, live sync, cursors, presence, follow-teacher viewport, board locking |
 | **Presentation mode** | Fullscreen teaching view with laser pointer and page navigation |
 | **Import / export** | PNG, SVG and PDF export, multi-page export, PDF import with annotation |
-| **AI assistant** | Step-by-step explanations, worksheet and quiz generation, handwriting to LaTeX. Answers are checked with mathjs where possible |
-| **Billing** | Free, Teacher Pro and Institute plans through Razorpay (India) and Stripe (international), verified by webhooks |
-| **Admin** | Users, subscriptions, boards, revenue, abuse reports, system health |
+| **AI assistant** | Powered by DeepSeek: step-by-step explanations, worksheets, quizzes, lesson summaries, in the user's language. Answers are checked with mathjs where possible |
+| **Multilingual** | English, French, German and Chinese (Simplified). Language follows the user's preference |
+| **Admin** | Users, boards, abuse reports, system health |
+
+**Coming later:** subscriptions and payments (Razorpay and Stripe), plus the public marketing site and SEO pages.
 
 ## Tech stack
 
@@ -37,7 +39,8 @@
 | Data | MongoDB, Mongoose |
 | Auth | Auth.js (email/password, Google) |
 | Storage | Cloudflare R2 |
-| Payments | Razorpay, Stripe |
+| i18n | next-intl (en, fr, de, zh) |
+| AI | DeepSeek (behind a provider interface) |
 | Email | Resend |
 | PDF | PDF.js (import), server-side export |
 | Testing | Vitest, React Testing Library, Playwright |
@@ -53,7 +56,7 @@ Versions and licences are checked before each dependency is added. See [CLAUDE.m
 - Node.js 20.9 or newer (developed on Node 24)
 - npm 10 or newer
 - MongoDB 7 or newer (local, Docker, or Atlas)
-- Optional for full functionality: Cloudflare R2 bucket, Resend, Google OAuth, Razorpay and Stripe test keys
+- Optional for full functionality: Cloudflare R2 bucket, Resend, Google OAuth, DeepSeek API key
 
 ### Local setup
 

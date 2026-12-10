@@ -8,8 +8,11 @@ Legend:
 - 🔄 **In progress**
 - ⬜ **Not started**
 - ⛔ **Blocked**: say what it is waiting on
+- ⏸️ **Deferred**: out of current scope, to be added later
 
 _Last updated: 2026-12-10 (Phase 0: docs only, no application code yet)_
+
+**Current scope:** the app only, in English, French, German and Chinese, with DeepSeek for AI. Payments and the marketing site and SEO are deferred (listed at the bottom).
 
 ## Foundation
 | Feature | Status | Notes |
@@ -19,6 +22,19 @@ _Last updated: 2026-12-10 (Phase 0: docs only, no application code yet)_
 | Design system and themes | ⬜ | |
 | Lint, typecheck and test tooling | ⬜ | |
 | CI | ⬜ | |
+
+## Internationalisation
+| Feature | Status | Notes |
+|---|---|---|
+| i18n framework (next-intl) and locale detection | ⬜ | |
+| Language switcher and saved user preference | ⬜ | |
+| English (`en`), the source language | ⬜ | |
+| French (`fr`) | ⬜ | Needs human translation review |
+| German (`de`) | ⬜ | Needs human translation review |
+| Chinese, Simplified (`zh`) | ⬜ | Needs human translation review, CJK font |
+| Translated emails and templates | ⬜ | |
+| Locale-aware number and date formatting | ⬜ | |
+| Missing-key CI check | ⬜ | |
 
 ## Authentication & users
 | Feature | Status | Notes |
@@ -100,21 +116,14 @@ _Last updated: 2026-12-10 (Phase 0: docs only, no application code yet)_
 ## AI
 | Feature | Status | Notes |
 |---|---|---|
-| Provider abstraction | ⬜ | |
-| Explanations and step-by-step solutions | ⬜ | Needs an AI API key |
+| Provider abstraction and DeepSeek provider | ⬜ | Needs `DEEPSEEK_API_KEY` |
+| Explanations and step-by-step solutions | ⬜ | |
 | Worksheet and quiz generation | ⬜ | |
-| Handwriting to LaTeX | ⬜ | |
-| Plan-based quotas | ⬜ | |
-
-## Payments & subscriptions
-| Feature | Status | Notes |
-|---|---|---|
-| Plan definitions and limit enforcement | ⬜ | |
-| Stripe checkout and webhooks | ⬜ | Needs Stripe test keys |
-| Razorpay checkout and webhooks | ⬜ | Needs Razorpay test keys |
-| Idempotent webhook processing | ⬜ | |
-| Upgrade, downgrade, cancel | ⬜ | |
-| Failed payments and invoices | ⬜ | |
+| Lesson summaries and practice questions | ⬜ | |
+| Answers in the user's language | ⬜ | |
+| mathjs validation of numeric answers | ⬜ | |
+| Handwriting to LaTeX | ⬜ | Check whether DeepSeek accepts images; may need a second provider |
+| Per-user quota (env-configured) | ⬜ | |
 
 ## Dashboard, templates, admin
 | Feature | Status | Notes |
@@ -123,17 +132,8 @@ _Last updated: 2026-12-10 (Phase 0: docs only, no application code yet)_
 | Templates (maths and teaching) | ⬜ | |
 | Assignments and submissions | ⬜ | |
 | Admin metrics | ⬜ | |
-| Admin user and subscription management | ⬜ | |
+| Admin user management | ⬜ | |
 | Abuse reports and system health | ⬜ | |
-
-## Marketing & SEO
-| Feature | Status | Notes |
-|---|---|---|
-| Landing page | ⬜ | |
-| Feature pages, pricing, about, contact, legal | ⬜ | |
-| Blog | ⬜ | |
-| SEO landing pages (8) | ⬜ | |
-| Metadata, sitemap, robots, JSON-LD | ⬜ | |
 
 ## Platform
 | Feature | Status | Notes |
@@ -154,6 +154,15 @@ Fill this in as integrations are built.
 | Google OAuth | `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET` | ⬜ |
 | Resend | `RESEND_API_KEY` | ⬜ |
 | Cloudflare R2 | `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET` | ⬜ |
-| Stripe | `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` | ⬜ |
-| Razorpay | `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET` | ⬜ |
-| AI provider | `AI_API_KEY` | ⬜ |
+| DeepSeek | `DEEPSEEK_API_KEY`, `DEEPSEEK_BASE_URL`, `DEEPSEEK_MODEL` | ⬜ |
+
+## ⏸️ Deferred: to be added later
+| Feature | Phase | Notes |
+|---|---|---|
+| Subscription plans (Free, Teacher Pro, Institute) and limits | 7 | Until then, limits come from env vars |
+| Stripe checkout and webhooks | 7 | Will need `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` |
+| Razorpay checkout and webhooks | 7 | Will need `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET` |
+| Upgrade, downgrade, cancel, invoices, failed payments | 7 | |
+| `/dashboard/billing`, admin subscriptions and revenue | 7 | |
+| Landing page, feature pages, pricing, about, contact, blog, legal | 9 | `/` redirects into the app for now |
+| SEO landing pages, metadata, sitemap, robots, JSON-LD | 9 | |

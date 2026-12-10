@@ -9,9 +9,11 @@ _Last run: never (no code yet)_
 ## Summary
 | Type | Suites planned | Passing |
 |---|---|---|
-| Unit | 14 | 0 |
-| Integration | 12 | 0 |
-| E2E | 10 | 0 |
+| Unit | 16 | 0 |
+| Integration | 11 | 0 |
+| E2E | 11 | 0 |
+
+Payment tests (old U-13, I-10, I-11) are deferred with Phase 7 and listed at the bottom.
 
 ## Unit
 | ID | Suite | Covers | Status |
@@ -28,8 +30,9 @@ _Last run: never (no code yet)_
 | U-10 | `editor/math` | LaTeX round-trip, KaTeX render without throwing, preset list | ⬜ |
 | U-11 | `editor/widgets` | fraction comparison, long division steps, place value, percentage | ⬜ |
 | U-12 | `server/auth/rbac` | permission matrix for admin, teacher, student, owner, shared | ⬜ |
-| U-13 | `server/billing/plans` | plan limits, upgrade and downgrade rules | ⬜ |
 | U-14 | `lib/rate-limit` | window, limit, reset | ⬜ |
+| U-15 | `i18n/messages` | every key in `en` exists in `fr`, `de`, `zh`; no extra keys; ICU placeholders match | ⬜ |
+| U-16 | `server/ai` | DeepSeek provider builds the request (system prompt names the user's language), parses the response, handles errors and timeouts, mathjs check flags wrong numeric answers, quota enforced | ⬜ |
 
 ## Integration
 | ID | Suite | Covers | Status |
@@ -43,9 +46,8 @@ _Last run: never (no code yet)_
 | I-07 | classrooms | invite link, join, role assignment, expired invite | ⬜ |
 | I-08 | collab server auth | invalid token rejected, read-only user cannot write | ⬜ |
 | I-09 | uploads | type and size validation, signed URL | ⬜ |
-| I-10 | Stripe webhooks | signature check, idempotency, status transitions | ⬜ |
-| I-11 | Razorpay webhooks | signature check, idempotency, payment failure | ⬜ |
 | I-12 | export | PNG and PDF output valid, equations present | ⬜ |
+| I-13 | locale resolution | user preference, then cookie, then Accept-Language, then `en`; emails sent in the user's locale | ⬜ |
 
 ## End-to-end (Playwright)
 | ID | Flow | Status |
@@ -60,13 +62,22 @@ _Last run: never (no code yet)_
 | E-08 | Export PDF, PNG and SVG | ⬜ |
 | E-09 | Admin route blocked for non-admin | ⬜ |
 | E-10 | Mobile/tablet viewport: draw without page scroll | ⬜ |
+| E-11 | Switch language to fr, de and zh: UI text changes, the choice persists after reload, no untranslated keys show | ⬜ |
 
 ## Manual / external verification
 | Check | Requires | Status |
 |---|---|---|
-| Stripe test-mode checkout end to end | Stripe test keys, webhook tunnel | ⬜ |
-| Razorpay test-mode checkout end to end | Razorpay test keys, webhook tunnel | ⬜ |
 | Google OAuth login | Google client | ⬜ |
+| DeepSeek live call returns a correct, translated answer | `DEEPSEEK_API_KEY` | ⬜ |
+| Native-speaker review of fr, de, zh | Translator | ⬜ |
 | Resend email delivery | Resend key and verified domain | ⬜ |
 | R2 upload and signed download | R2 bucket | ⬜ |
 | Stylus pressure on a real tablet | iPad, Android tablet | ⬜ |
+
+## ⏸️ Deferred (Phase 7: payments)
+| ID | Suite | Covers |
+|---|---|---|
+| U-13 | `server/billing/plans` | plan limits, upgrade and downgrade rules |
+| I-10 | Stripe webhooks | signature check, idempotency, status transitions |
+| I-11 | Razorpay webhooks | signature check, idempotency, payment failure |
+| M-01 | Stripe and Razorpay test-mode checkout end to end | test keys, webhook tunnel |
